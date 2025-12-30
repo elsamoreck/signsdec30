@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decode What She's Really Telling You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #E31C25;
+            --red-dark: #B8151C;
+            --black: #0A0A0A;
+            --off-black: #1A1A1A;
+            --off-black-2: #131313;
+            --white: #FFFFFF;
+            --off-white: #F5F5F5;
+            --gray: #888888;
+            --gray-dark: #555555;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+            background: var(--black);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 50% 40%, rgba(227, 28, 37, 0.15) 0%, transparent 55%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.025;
+            pointer-events: none;
+        }
+
+        .hero-icon {
+            width: 85px;
+            height: 85px;
+            border: 3px solid var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .hero-icon .symbol {
+            font-size: 42px;
+            color: var(--red);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(46px, 11vw, 115px);
+            line-height: 0.88;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.7s ease-out 0.1s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--red);
+        }
+
+        .hero-sub {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 520px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.9s ease-out 0.25s backwards;
+        }
+
+        .scroll-cue {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2.5s infinite;
+        }
+
+        .scroll-cue .arrow {
+            width: 28px;
+            height: 28px;
+            border-right: 2px solid var(--red);
+            border-bottom: 2px solid var(--red);
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        /* Content */
+        .content {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .intro {
+            padding: 100px 0 90px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .intro p {
+            font-size: 21px;
+            color: var(--off-white);
+            margin-bottom: 24px;
+        }
+
+        .intro p:first-child::first-letter {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 85px;
+            float: left;
+            line-height: 0.68;
+            margin-right: 16px;
+            margin-top: 16px;
+            color: var(--red);
+        }
+
+        /* Category Sections */
+        .category {
+            padding: 95px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            position: relative;
+        }
+
+        .category-bg {
+            position: absolute;
+            top: 50px;
+            right: -10px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 300px;
+            line-height: 0.7;
+            color: var(--off-black);
+            opacity: 0.5;
+            z-index: 0;
+            user-select: none;
+        }
+
+        .category-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .category-num {
+            width: 58px;
+            height: 58px;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .category-num span {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--white);
+        }
+
+        .category-tag {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--gray);
+        }
+
+        .category h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 44px;
+            letter-spacing: 1px;
+            line-height: 0.96;
+            margin-bottom: 28px;
+        }
+
+        .category > p {
+            font-size: 18px;
+            color: var(--off-white);
+            margin-bottom: 22px;
+        }
+
+        .category strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .category em {
+            color: var(--red);
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        /* Translation Box */
+        .translation-box {
+            background: var(--off-black);
+            margin-top: 36px;
+            overflow: hidden;
+        }
+
+        .translation-top {
+            background: var(--off-black-2);
+            padding: 20px 26px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .translation-top h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+
+        .translation-top p {
+            font-size: 17px;
+            color: var(--gray);
+            margin: 0;
+            font-style: italic;
+        }
+
+        .translation-bottom {
+            padding: 22px 26px;
+        }
+
+        .translation-bottom h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 12px;
+        }
+
+        .translation-bottom p {
+            font-size: 17px;
+            color: var(--off-white);
+            margin: 0;
+        }
+
+        /* Response Box */
+        .response-box {
+            background: rgba(227, 28, 37, 0.08);
+            border-left: 4px solid var(--red);
+            padding: 24px 26px;
+            margin-top: 24px;
+        }
+
+        .response-box h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .response-box p {
+            margin: 0;
+            font-size: 16px;
+            color: var(--off-white);
+        }
+
+        /* Divider */
+        .divider {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .divider p {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 32px;
+            letter-spacing: 3px;
+            color: var(--white);
+        }
+
+        .divider .accent {
+            color: var(--red);
+        }
+
+        .divider-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .divider-bar span {
+            width: 70px;
+            height: 1px;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .divider-bar .icon {
+            font-size: 18px;
+            color: var(--red);
+        }
+
+        /* Bottom Block */
+        .bottom-block {
+            background: var(--red);
+            padding: 85px 50px;
+            margin: 80px -24px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .bottom-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .bottom-block p {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--white);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 45px 24px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: var(--gray-dark);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .category-bg {
+                font-size: 180px;
+                top: 80px;
+            }
+            
+            .divider p {
+                font-size: 24px;
+            }
+            
+            .bottom-block {
+                padding: 60px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <div class="hero-icon">
+            <span class="symbol">≠</span>
+        </div>
+        <h1>DECODE WHAT<br>SHE'S <span class="accent">REALLY</span><br>TELLING YOU</h1>
+        <p class="hero-sub">Her words are one thing. Her meaning is another. Learn to translate what she's actually communicating—and respond accordingly.</p>
+        <div class="scroll-cue">
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="intro">
+            <p>Women communicate in subtext. They hint. They imply. They say one thing while meaning something completely different. And if you take her words at face value, you'll miss the entire message she's trying to send.</p>
+            <p>Here are five common situations where her words don't match her meaning—and what she's actually telling you when she says them. Master these translations and you'll never misread a signal again.</p>
+        </section>
+
+        <section class="category">
+            <div class="category-bg">01</div>
+            <div class="category-content">
+                <div class="category-header">
+                    <div class="category-num"><span>01</span></div>
+                    <span class="category-tag">SITUATION ONE</span>
+                </div>
+                <h2>"I'M NOT LOOKING FOR ANYTHING SERIOUS RIGHT NOW"</h2>
+                <p>When she says this early on, most men think she wants something casual. <strong>But what she's actually doing is protecting herself from disappointment while keeping her options open.</strong></p>
+                <p>This statement means: "I don't want to look desperate or scare you away by admitting I want something real—so I'm downplaying my expectations." <em>It's a defense mechanism, not a declaration of her true desires.</em></p>
+                <p>Translation: She'll absolutely be open to something serious with the right guy. The question is whether you're him.</p>
+                <div class="translation-box">
+                    <div class="translation-top">
+                        <h3>WHAT SHE SAYS</h3>
+                        <p>"I'm not looking for anything serious right now. Just keeping things casual and seeing what happens."</p>
+                    </div>
+                    <div class="translation-bottom">
+                        <h3>WHAT SHE MEANS</h3>
+                        <p>"I've been hurt before and I'm protecting myself. But if you prove you're different—if you're actually worth it—I'll absolutely want something real."</p>
+                    </div>
+                </div>
+                <div class="response-box">
+                    <h3>HOW TO RESPOND</h3>
+                    <p>Don't argue or try to convince her otherwise. Match her energy: "Same here. I'm focused on my life right now." Then show—don't tell—that you're worth reconsidering for. Let your actions speak.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <div class="category-bg">02</div>
+            <div class="category-content">
+                <div class="category-header">
+                    <div class="category-num"><span>02</span></div>
+                    <span class="category-tag">SITUATION TWO</span>
+                </div>
+                <h2>"I NEED SPACE TO FIGURE THINGS OUT"</h2>
+                <p>This sounds like she needs time alone to think. <strong>But what she's really saying is: "Something you did pushed me away and I'm reconsidering this entire thing."</strong></p>
+                <p>She's not confused about her feelings—she's disappointed. Something shifted her perception of you. <em>The "space" is her pulling back to see if you'll fix it, chase desperately, or respect her boundary.</em></p>
+                <p>Translation: This is a test. How you handle her pulling away will determine if she comes back or disappears completely.</p>
+                <div class="translation-box">
+                    <div class="translation-top">
+                        <h3>WHAT SHE SAYS</h3>
+                        <p>"I just need some space right now. I need time to figure out what I want."</p>
+                    </div>
+                    <div class="translation-bottom">
+                        <h3>WHAT SHE MEANS</h3>
+                        <p>"You did something that turned me off—maybe you got needy, maybe you were inconsistent. I'm creating distance to see if you're actually who I thought you were."</p>
+                    </div>
+                </div>
+                <div class="response-box">
+                    <h3>HOW TO RESPOND</h3>
+                    <p>Give her the space—genuinely. Don't text constantly asking if she's okay. Don't over-explain or apologize excessively. After a few days, reach out briefly and directly: "Hope you're good. Let me know when you're ready to talk." Then back off again.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <div class="category-bg">03</div>
+            <div class="category-content">
+                <div class="category-header">
+                    <div class="category-num"><span>03</span></div>
+                    <span class="category-tag">SITUATION THREE</span>
+                </div>
+                <h2>"I'M SO BAD AT TEXTING, SORRY!"</h2>
+                <p>She says this when she takes forever to respond or leaves you on read. <strong>It's not that she's bad at texting. It's that you're not a priority.</strong></p>
+                <p>Everyone texts back quickly for people they're excited about. When someone consistently takes hours or days, <em>they're telling you that other things—work, friends, Instagram, literally anything—matter more than responding to you.</em></p>
+                <p>Translation: You're an option, not a priority. She's keeping you around but not investing real energy.</p>
+                <div class="translation-box">
+                    <div class="translation-top">
+                        <h3>WHAT SHE SAYS</h3>
+                        <p>"Sorry I'm so bad at texting! I'm just really busy and I forget to check my phone."</p>
+                    </div>
+                    <div class="translation-bottom">
+                        <h3>WHAT SHE MEANS</h3>
+                        <p>"You're not important enough for me to prioritize. I'll respond when I feel like it—if I feel like it. You're in the rotation, not the starting lineup."</p>
+                    </div>
+                </div>
+                <div class="response-box">
+                    <h3>HOW TO RESPOND</h3>
+                    <p>Stop over-texting her. Match her energy exactly—if she takes six hours, you take six hours. Better yet, focus on setting up in-person plans and keeping texts minimal. If she's not responsive, move on. You deserve someone who's excited to talk to you.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider">
+            <p>HER <span class="accent">WORDS</span> ARE A GAME.<br>HER <span class="accent">ACTIONS</span> ARE THE TRUTH.</p>
+            <div class="divider-bar">
+                <span></span>
+                <span class="icon">≠</span>
+                <span></span>
+            </div>
+        </div>
+
+        <section class="category">
+            <div class="category-bg">04</div>
+            <div class="category-content">
+                <div class="category-header">
+                    <div class="category-num"><span>04</span></div>
+                    <span class="category-tag">SITUATION FOUR</span>
+                </div>
+                <h2>"YOU'RE SO SWEET / SUCH A GOOD GUY"</h2>
+                <p>This sounds like a compliment. It's not. <strong>When a woman says this, she's friend-zoning you gently.</strong></p>
+                <p>"Sweet" and "good guy" are words for men she respects but isn't attracted to. <em>She's letting you down easy, hoping you'll take the hint without her having to say "I'm not interested" directly.</em></p>
+                <p>Translation: You're too safe, too predictable, too available. She likes you as a person—just not romantically.</p>
+                <div class="translation-box">
+                    <div class="translation-top">
+                        <h3>WHAT SHE SAYS</h3>
+                        <p>"You're so sweet! You're such a good guy. Any girl would be lucky to have you."</p>
+                    </div>
+                    <div class="translation-bottom">
+                        <h3>WHAT SHE MEANS</h3>
+                        <p>"You're nice but boring. You don't create any tension or excitement. I see you as a friend, not a romantic option—and I'm hoping you get the message without me having to hurt your feelings."</p>
+                    </div>
+                </div>
+                <div class="response-box">
+                    <h3>HOW TO RESPOND</h3>
+                    <p>Don't argue or try to convince her she's wrong. Accept it and move on: "Thanks, I appreciate that." Then pull back. If you want attraction in the future, you need to create distance now—and show up differently next time with more edge, less availability.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="category">
+            <div class="category-bg">05</div>
+            <div class="category-content">
+                <div class="category-header">
+                    <div class="category-num"><span>05</span></div>
+                    <span class="category-tag">SITUATION FIVE</span>
+                </div>
+                <h2>"WE SHOULD HANG OUT SOMETIME"</h2>
+                <p>Most men hear this and think she's interested. <strong>But "sometime" is the key word. It means never.</strong></p>
+                <p>If she wanted to hang out, she'd say "Thursday works" or "I'm free this weekend." <em>"Sometime" is a polite deflection—a way to seem open without committing to anything.</em></p>
+                <p>Translation: She's being nice, but she has zero intention of making plans. This is a soft rejection.</p>
+                <div class="translation-box">
+                    <div class="translation-top">
+                        <h3>WHAT SHE SAYS</h3>
+                        <p>"Yeah we should totally hang out sometime! That would be fun."</p>
+                    </div>
+                    <div class="translation-bottom">
+                        <h3>WHAT SHE MEANS</h3>
+                        <p>"I'm being polite. I don't actually want to make plans with you, but I also don't want to say no directly. I'm hoping you'll drop it."</p>
+                    </div>
+                </div>
+                <div class="response-box">
+                    <h3>HOW TO RESPOND</h3>
+                    <p>Test it once with a specific plan: "Cool. Thursday at 7. I'll pick the spot." If she's vague again or makes excuses, she's not interested. Don't chase. Move on to someone who makes it easy.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-block">
+            <p>Stop taking her words literally. Start reading the meaning underneath. "Not looking for serious" means she's protecting herself. "Need space" means she's disappointed. "Bad at texting" means you're not a priority. "You're sweet" means you're friend-zoned. "Sometime" means never. Decode these correctly and you'll save yourself months of confusion and wasted energy.</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2025 ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
